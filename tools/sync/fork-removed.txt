@@ -1,2 +1,28 @@
 # Mod-work omissions only; upstream Horizon layer is retained.
 crates/sunrise-mods/**
+# MoonFall removes WebAssembly mods: native is the only mod target.
+# resolve_policies.py applies a row only to a path that conflicts and is absent from our tree, so listing a
+# path before it is deleted changes nothing. Not listed yet: crates/sunrise-wasmtime (the native SDK still links
+# it) and crates/sunrise-mod-vocab/src/wire (the generator still emits it); add both in the PR that removes them.
+crates/sunrise-mod-wasm/**
+crates/cargo-sunrise-mod/src/wasm.rs
+crates/cargo-sunrise-mod/src/wasm/**
+crates/cargo-sunrise-mod/template/wasm/**
+crates/cargo-sunrise-mod/tests/wasm_*.rs
+crates/sunrise-mod-package/src/manifest/wasm.rs
+crates/sunrise-mod-vocab/src/parts/installation_tokens/mod_entry_wasm.rs
+crates/sunrise-mod-vocab/changes/*wasm*
+crates/sunrise-perf/src/wasm.rs
+crates/sunrise-perf/tests/wasm.rs
+crates/sunrise-client/src/*wasm*tests*.rs
+docs/design/wasm-group-faults.md
+docs/modding/examples/wasm-hello/**
+docs/modding/examples/wasm-widgets/**
+docs/modding/src/concepts/native-route/8-wasmtime.md
+.github/workflows/perf-wasm.yml
+.github/workflows/wasm-coverage.yml
+.github/workflows/wasm-mods.yml
+.github/workflows/wasm-std-names.yml
+tools/wasm_names.py
+tools/test_wire_wasm_depth.py
+tools/test_wasm_raw_mutants.py

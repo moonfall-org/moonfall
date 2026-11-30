@@ -1,0 +1,4 @@
+# The commit of sunrise-org/sunrise that MoonFall is based on (nightly-source/2026-11-20-9425651).
+# .github/workflows/sunrise-nightly-watch.yml compares Sunrise's newer nightlies with it. Update it in the PR that
+# merges a newer nightly (tools/sync_upstream.py <sha>), with the merged commit's full SHA.
+94256510f74e6843754e0a93fd9e4da7e45b1056

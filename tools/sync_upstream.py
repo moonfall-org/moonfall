@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Prepare an upstream sync without committing or pushing.
 
-Pass the full SHA of an upstream commit whose own ci.yml passed:
+Upstream is sunrise-org/sunrise. Pass the full SHA of a commit of its main that a nightly was built from (the
+`nightly-source/<date>-<short sha>` tags; `git ls-remote --tags https://github.com/sunrise-org/sunrise.git
+'nightly-source/*'` lists them):
     python3 tools/sync_upstream.py <sha>
 Run from a clean fork checkout. On a conflict, resolve it by hand, then run
     python3 tools/sync_upstream.py --continue
@@ -92,7 +94,7 @@ def main():
             raise ValueError('provide the full 40-character upstream commit SHA')
         if git('status', '--porcelain', capture=True).strip():
             raise ValueError('start with a clean working tree')
-        git('fetch', 'https://github.com/horizon-rust/horizon.git', 'main')
+        git('fetch', 'https://github.com/sunrise-org/sunrise.git', 'main')
         git('merge-base', '--is-ancestor', args.sha, 'FETCH_HEAD')
         git('merge', '--no-commit', '--no-ff', args.sha)
     finish()
