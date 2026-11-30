@@ -39,7 +39,7 @@ def text_at(rev, path, root=ROOT):
 
 def fetch_upstream_main():
     """Fetch upstream main afresh into refs/sync/upstream-main; the errors, empty when it is there."""
-    upstream_url = os.environ.get("SUNRISE_UPSTREAM_URL", "https://github.com/horizon-rust/horizon.git")
+    upstream_url = os.environ.get("SUNRISE_UPSTREAM_URL", "https://github.com/sunrise-org/sunrise.git")
     try:
         fetched = subprocess.run(
             ["git", "fetch", "--no-tags", "--filter=blob:none", upstream_url,

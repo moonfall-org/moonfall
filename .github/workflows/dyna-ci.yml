@@ -249,7 +249,7 @@ jobs:
         continue-on-error: true
         run: |
           git fetch -q --no-tags origin '+refs/pull/*/head:refs/pull/*/head'
-          git fetch -q --no-tags https://github.com/horizon-rust/horizon.git main:refs/remotes/upstream/main
+          git fetch -q --no-tags https://github.com/sunrise-org/sunrise.git main:refs/remotes/upstream/main
       - name: Update the churn report issue
         continue-on-error: true
         env:

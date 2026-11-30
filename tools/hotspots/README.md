@@ -19,7 +19,7 @@ The nightly schedule of `dyna-checks` runs `measure.py --days 3 --report` and re
 
 ```sh
 git fetch origin '+refs/pull/*/head:refs/pull/*/head'      # PR numbers for rollup members
-git fetch https://github.com/horizon-rust/horizon.git main:refs/remotes/upstream/main
+git fetch https://github.com/sunrise-org/sunrise.git main:refs/remotes/upstream/main
 python3 tools/hotspots/measure.py --days 3                  # last 3 days
 python3 tools/hotspots/measure.py --open-rollup origin/fork-review-rollup-68 --json > raw.json   # since the fork began
 python3 tools/hotspots/open_prs.py --from-gh crates/sunrise-mod-vocab/src/exports/part_table.rs

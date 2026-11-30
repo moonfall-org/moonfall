@@ -425,7 +425,7 @@ def measure(args):
         bound = git.out("rev-parse", f"{own[-1]}^1").strip() if own else main
     if not bound and since is None:
         raise SystemExit("say where to start: --days, --since, --bound or --upstream "
-                         "(git fetch https://github.com/horizon-rust/horizon.git main:refs/remotes/upstream/main)")
+                         "(git fetch https://github.com/sunrise-org/sunrise.git main:refs/remotes/upstream/main)")
     m = Measure(git, main, since=since, bound=bound, upstream=git.rev(upstream) if upstream else None,
                 open_rollups=args.open_rollup)
     return git, m.run(args.jobs)

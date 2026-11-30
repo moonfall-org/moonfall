@@ -20,7 +20,7 @@ one in the sync, and put the table with its "Sorted as" column filled in the syn
 assignments restored from upstream's inventory only for a verified sync. The sync's upstream commit is derived
 from the branch's history, with no declaration to write: it is the newest non-first parent of a merge commit in
 `merge_base..HEAD` that is not an ancestor of the merge base and is an ancestor of upstream main, freshly fetched
-from `https://github.com/horizon-rust/horizon.git` into `refs/sync/upstream-main`. Then `sync_provenance` requires:
+from `https://github.com/sunrise-org/sunrise.git` into `refs/sync/upstream-main`. Then `sync_provenance` requires:
 
 - the SHA resolves to an available commit;
 - it is an ancestor of upstream main;
